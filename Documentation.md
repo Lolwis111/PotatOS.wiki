@@ -232,7 +232,9 @@ To call the kernel and execute a function, one must load the function number int
 For example, the system call to exit the programm could look like this (Intel Assembler Style):
 
 `mov bx, 0x0000 ; return code 0 indicates no error`
+
 `mov ax, 0x0000 ; function 0 is exit`
+
 `int 0x21 ; call the kernel`
 
 <table border="1">
