@@ -1,3 +1,5 @@
+<link rel="stylesheet" type="text/css" href="./doc.css">
+
 # memory map
 
 <table border="1">
@@ -229,9 +231,11 @@ To call the kernel and execute a function, one must load the function number int
 
 For example, the system call to exit the programm could look like this (Intel Assembler Style):
 
-`mov bx, 0x0000 ; return code 0 indicates no error  
-mov ax, 0x0000 ; function 0 is exit  
-int 0x21 ; call the kernel  
+`mov bx, 0x0000 ; return code 0 indicates no error
+
+mov ax, 0x0000 ; function 0 is exit
+
+int 0x21 ; call the kernel
 `  
 
 <table border="1">
@@ -275,6 +279,14 @@ int 0x21 ; call the kernel
 <td>(E)AX</td>
 
 <td>return value</td>
+
+</tr>
+
+<tr>
+
+<td>FLAGS</td>
+
+<td>carry flag indicates error on some legacy functions</td>
 
 </tr>
 
@@ -487,6 +499,8 @@ carryflag</td>
 
 <td>Function currently not implemented.</td>
 
+<td>none</td>
+
 </tr>
 
 <tr>
@@ -517,6 +531,8 @@ carryflag</td>
 BX = string pointer to CPU model</td>
 
 <td>Returns stringpointer to CPU vendor in AX. Returns stringpointer to CPU model in BX.</td>
+
+<td>none</td>
 
 </tr>
 
@@ -600,6 +616,8 @@ PRINTCHAR [char], [color]</td>
 
 <td>Loads the root directory from the current drive into the directory cache.</td>
 
+<td>none</td>
+
 </tr>
 
 <tr>
@@ -613,6 +631,8 @@ PRINTCHAR [char], [color]</td>
 <td>nothing</td>
 
 <td>Currently not implemented</td>
+
+<td>none</td>
 
 </tr>
 
@@ -643,6 +663,8 @@ PRINTCHAR [char], [color]</td>
 <td>nothing</td>
 
 <td>Currently not implemented</td>
+
+<td>none</td>
 
 </tr>
 
@@ -706,6 +728,8 @@ PRINTCHAR [char], [color]</td>
 
 <td>Initalizes the programmable interupt timer. Gets called by sysinit.sys to allow for sleep() to work</td>
 
+<td>none</td>
+
 </tr>
 
 <tr>
@@ -722,6 +746,24 @@ PRINTCHAR [char], [color]</td>
 To sleep for one second, one would call sleep(100)</td>
 
 <td>SLEEP [time]</td>
+
+</tr>
+
+<tr>
+
+<td>0x05</td>
+
+<td>loadFileEntry</td>
+
+<td>EDX = pointer 32 byte fat entry  
+BP:EBX = pointer to destination buffer</td>
+
+<td>ECX = filesize  
+AX = errorcode</td>
+
+<td>Loads the file described by the fileentry in DX into the memory at address BP:EBX and saves the filesize reported from the filesystem in ECX.</td>
+
+<td>none</td>
 
 </tr>
 
