@@ -575,3 +575,13 @@ LTOSTR [str], [integer</td>
 </tbody>
 
 </table>
+
+# Macros
+
+The files in the include/ directory can be used in any program. I do not recommend including include/fat12/ or include/floppy16/ directly, as they mostly provide low level file access which is mapped into the int 0x21 API anyway.
+
+Very useful includes are defines.asm and functions.asm. 
+## defines.asm
+Defines some useful values, such as colours, addresses, TRUE/FALSE and some macros to make assembler easier.
+## functions.asm
+Contains macros, which can be used to access the int 0x21 API in a more readable away. Instead of having random function numbers in the AH register, its clearly visible what happens with the help of those macros.
