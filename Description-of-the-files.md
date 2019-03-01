@@ -1,5 +1,3 @@
-# Documentation of PotatOS
-
 # Description of the files
 
 <div class="level1">
