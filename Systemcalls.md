@@ -600,7 +600,7 @@ AH = Keyboard scancode
 
 <td>0xF0</td>
 
-<td>initMemory _(1)_</td>
+<td>initMemory <i>1</i></td>
 
 <td>none</td>
 
@@ -616,7 +616,7 @@ AH = Keyboard scancode
 
 <td>0xF1</td>
 
-<td>allocPage _(1)_</td>
+<td>allocPage <i>1</i></td>
 
 <td>none</td>
 
@@ -632,7 +632,7 @@ AH = Keyboard scancode
 
 <td>0xF2</td>
 
-<td>freePage _(1)_</td>
+<td>freePage <i>1</i></td>
 
 <td>BP = Page to free</td>
 
@@ -648,7 +648,7 @@ AH = Keyboard scancode
 
 <td>0xFF</td>
 
-<td>debug1 _(2)_</td>
+<td>debug1 <i>2</i></td>
 
 <td>EDX = any value</td>
 
