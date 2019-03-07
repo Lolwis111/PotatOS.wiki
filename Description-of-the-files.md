@@ -53,6 +53,8 @@ Defines information such as version as well as the absolutely required files.
 ### defines.asm
 
 Defines a set of useful macros including true/false, colors and important addresses.
+Note: defines.asm **ONLY** contains macros and defines. When assembled, this file will not generate any code.
+The assembled product of this file is always 0 bytes. This allows this file to be used in any file in any position!
 
 ### fat12.asm
 
