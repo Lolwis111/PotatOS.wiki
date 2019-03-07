@@ -558,9 +558,97 @@ LTOSTR [str], [integer</td>
 
 <tr>
 
+<td>0xAB</td>
+
+<td>intToHexString</td>
+
+<td>
+EDX = target string buffer<br>
+ECX = the integer to convert
+</td>
+
+<td>nothing</td>
+
+<td>Converts the value of ECX to a hexadecimal string in EDX.</td>
+
+<td>LTOHEX [str], [int]</td>
+
+</tr>
+
+<tr>
+
+<td>0xAC</td>
+
+<td>readChar</td>
+
+<td>
+none
+</td>
+
+<td>
+AL = ASCII Code 0<br>
+AH = Keyboard scancode
+</td>
+
+<td>Uses IO ports to read a character from the Intel 8042 keyboard controller without interrupts.</td>
+
+<td>none</td>
+
+</tr>
+
+<tr>
+
+<td>0xF0</td>
+
+<td>initMemory _(1)_</td>
+
+<td>none</td>
+
+<td>none</td>
+
+<td>Initialises the upper memory to allow for alloc/free calls.</td>
+
+<td>none</td>
+
+</tr>
+
+<tr>
+
+<td>0xF1</td>
+
+<td>allocPage _(1)_</td>
+
+<td>none</td>
+
+<td>GS:BP = far pointer to the allocated page. The page is 512 Bytes in size.</td>
+
+<td>Finds the first free page in the high memory area. If no page is found the carry flag is set.</td>
+
+<td>ALLOC</td>
+
+</tr>
+
+<tr>
+
+<td>0xF2</td>
+
+<td>freePage _(1)_</td>
+
+<td>BP = Page to free</td>
+
+<td>none</td>
+
+<td>Frees the page with the address (GS:)BP, the method only needs the base pointer here.</td>
+
+<td>FREE [addr]</td>
+
+</tr>
+
+<tr>
+
 <td>0xFF</td>
 
-<td>debug1</td>
+<td>debug1 _(2)_</td>
 
 <td>EDX = any value</td>
 
@@ -575,6 +663,10 @@ LTOSTR [str], [integer</td>
 </tbody>
 
 </table>
+
+_(1)_ Only available when compiled with enabled A20 gate. (H switch in build.sh)
+
+_(2)_ Only available when compiled with debug features. (D switch in build.sh)
 
 # Macros
 
