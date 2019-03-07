@@ -592,7 +592,7 @@ AH = Keyboard scancode
 
 <td>Uses IO ports to read a character from the Intel 8042 keyboard controller without interrupts.</td>
 
-<td>none</td>
+<td>READCHAR</td>
 
 </tr>
 
