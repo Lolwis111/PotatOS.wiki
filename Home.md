@@ -4,7 +4,7 @@ In order to run the hardware should support:
  - Intel 287 or compatible FPU
  - 1 Megabyte of RAM
  - Floppy Drive for 1.44 MB 3.5" disks
- - PS/2 Keyboard
+ - PS/2 Keyboard (or emulation in BIOS)
  - 80x25 character, 16 color text mode display
 
 The whole point of this project is to understand how operating systems work.
