@@ -12,7 +12,11 @@ The stage one bootloader of PotatOS. Sets up the environment and loads the stage
 
 ## csoftware/
 
-Contains all the tools needed to code programms in C. [Does not work right now, but it used to]
+Contains all the tools needed to code programms in C.
+
+### kernelC/
+
+Contains the files for the new and experimental 32 bit protected mode kernel (work in progress)
 
 ## documentation/
 
